@@ -1,6 +1,6 @@
 # Hello PR Practice
 
-This is a smal practice repository for trying out the GitHub pull request workflow.
+This is a small practice repository for trying out the GitHub pull request workflow.
 
 ## What is this?
 
