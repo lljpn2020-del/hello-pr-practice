@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6f5c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>バーコード価格チェッカー</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>バーコード価格チェッカー</h1>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="scan" role="tab" aria-selected="true">スキャン</button>
+      <button class="tab" data-view="products" role="tab" aria-selected="false">商品一覧 <span id="product-count" class="count">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- スキャン画面 -->
+    <section id="view-scan" class="view active">
+      <div class="camera-box">
+        <video id="video" playsinline muted></video>
+        <div class="scan-frame" aria-hidden="true"><span class="scan-line"></span></div>
+        <div id="camera-placeholder" class="camera-placeholder">
+          <p>「カメラを起動」を押して、<br>バーコードを枠の中に写してください</p>
+        </div>
+      </div>
+      <div class="camera-controls">
+        <button id="btn-camera" class="btn primary">カメラを起動</button>
+        <button id="btn-torch" class="btn" hidden>ライト</button>
+      </div>
+      <p id="scan-status" class="status" role="status"></p>
+
+      <div id="result" class="result" hidden aria-live="polite"></div>
+
+      <form id="manual-form" class="manual-form">
+        <label for="manual-code">番号を手入力</label>
+        <div class="row">
+          <input id="manual-code" inputmode="numeric" autocomplete="off" placeholder="例: 4901234567894">
+          <button class="btn" type="submit">検索</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 商品一覧画面 -->
+    <section id="view-products" class="view">
+      <div class="row">
+        <input id="search" type="search" placeholder="商品名・バーコードで検索">
+        <button id="btn-add" class="btn primary">＋追加</button>
+      </div>
+      <ul id="product-list" class="product-list"></ul>
+      <p id="empty-list" class="empty">まだ商品が登録されていません。<br>スキャンするか「＋追加」から登録してください。</p>
+
+      <details class="data-tools">
+        <summary>データの読み込み・書き出し（CSV）</summary>
+        <p class="hint">CSV の形式：<code>バーコード,商品名,価格</code>（1行目の見出しは任意）。<br>読み込むと同じバーコードの商品は上書きされます。</p>
+        <div class="row wrap">
+          <label class="btn file-btn">CSVを読み込む<input id="csv-input" type="file" accept=".csv,text/csv,text/plain" hidden></label>
+          <button id="btn-export" class="btn">CSVを書き出す</button>
+          <button id="btn-clear" class="btn danger">全件削除</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- 登録・編集ダイアログ -->
+  <dialog id="edit-dialog">
+    <form id="edit-form" method="dialog">
+      <h2 id="edit-title">商品を登録</h2>
+      <label>バーコード
+        <input name="code" inputmode="numeric" required autocomplete="off">
+      </label>
+      <label>商品名
+        <input name="name" required autocomplete="off">
+      </label>
+      <label>価格（円）
+        <input name="price" type="number" inputmode="numeric" min="0" step="1" required>
+      </label>
+      <p id="edit-error" class="error" hidden></p>
+      <div class="row end">
+        <button type="button" class="btn" id="edit-cancel">キャンセル</button>
+        <button type="submit" class="btn primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
